@@ -17,13 +17,15 @@ import zlib
 from pathlib import Path
 
 # --- Facts from the entrant's own profile (verified on-chain) -------------
-NAME = ""        # display name on the profile; filled in after the screenshot arrives
+NAME = "mase.ai"  # display name on the profile, as shown on the passport card
 PASS_NO = 372    # Prelude Pass number
 MELODY = "C5 E5 G4 A5 D5 C4 E5 C5"  # personal 8-note melody
 
-# Crop rectangle (x0, y0, x1, y1) in source pixels, set after inspecting the
-# real screenshot. None means use the whole image.
-CROP = None
+# Crop rectangle (x0, y0, x1, y1) in source pixels: the Detail Passport card
+# from the section heading through the SOUNDCHECK STAMPS row, measured on
+# the 1280x3145 profile screenshot (title y~1154, melody y~1318, stamps
+# y~1931, verified by visual grounding).
+CROP = (160, 1052, 1120, 2165)
 
 CAPTION = True   # draw a caption bar with the pass number and melody
 CAPTION_H = 96   # caption bar height in output pixels
